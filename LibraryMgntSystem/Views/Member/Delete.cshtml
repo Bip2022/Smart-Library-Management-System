@@ -1,0 +1,65 @@
+@model LibraryMgntSystem.Models.Member
+
+@{
+  ViewData["Title"] = "Delete Member";
+}
+
+<h2>Delete Member</h2>
+
+<div class="alert alert-warning">
+  <p>Are you sure you want to delete this member?</p>
+</div>
+
+<div class="card p-3">
+  <h5 class="card-title mb-3 text-danger">Member Details</h5>
+
+  <dl class="row">
+    <dt class="col-sm-3">Full Name</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@(@Model.Email ?? "No Email")</dd>
+
+    <dt class="col-sm-3">Phone Number</dt>
+    <dd class="col-sm-9">@(@Model.PhoneNumber ?? "No Phone Number")</dd>
+
+    <dt class="col-sm-3">Member Type</dt>
+    <dd class="col-sm-9">@Model.MemberType.ToString()</dd>
+
+    <dt class="col-sm-3">Borrowed Books</dt>
+    <dd class="col-sm-9">
+      @if (Model.BookIssues != null && Model.BookIssues.Any())
+      {
+        <ul>
+          @foreach (var issue in Model.BookIssues)
+          {
+            <li>
+              @(issue.Book?.Title ?? "Unknown Book")
+              (Issued: @issue.IssueDate.ToString("yyyy-MM-dd"),
+              Return: @issue.ReturnDate.ToString("yyyy-MM-dd"),
+              Returned: @(issue.IsReturned ? "Yes" : "No"))
+            </li>
+          }
+        </ul>
+      }
+      else
+      {
+        <span>No borrowed books</span>
+      }
+    </dd>
+  </dl>
+
+  <form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+      Yes, Delete
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+      Cancel
+    </a>
+  </form>
+</div>

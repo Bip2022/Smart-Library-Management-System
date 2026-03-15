@@ -1,0 +1,37 @@
+@model IEnumerable<LibraryMgntSystem.Models.Fine>
+
+@{
+  ViewData["Title"] = "Fines List";
+}
+
+<h2>@ViewData["Title"]</h2>
+<a asp-action="Create" class="btn btn-success">Add New Fine</a>
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Member</th>
+      <th>Book</th>
+      <th>Book Issue Id</th>
+      <th>Amount</th>
+      <th>Paid</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach (var fine in Model)
+    {
+      <tr>
+        <td>@fine.Member.FullName</td>
+        <td>@fine.BookIssue?.Book?.Title</td>
+        <td>@fine.BookIssueId</td>
+        <td>@fine.Amount.ToString("0.00")</td>
+        <td>@(fine.Paid ? "Yes" : "No")</td>
+        <td>
+          <a asp-action="Edit" asp-route-id="@fine.Id" class="btn btn-sm btn-primary">Edit</a>
+          <a asp-action="Delete" asp-route-id="@fine.Id" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

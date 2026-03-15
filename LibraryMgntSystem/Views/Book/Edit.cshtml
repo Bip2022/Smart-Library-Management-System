@@ -1,0 +1,77 @@
+@model LibraryMgntSystem.Models.Book
+
+@{
+  ViewData["Title"] = "Edit Book";
+}
+
+<h2>Edit Book</h2>
+
+<hr />
+
+<div class="row">
+  <div class="col-md-6">
+    <form asp-action="Edit">
+      <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+      <!-- Hidden Id -->
+      <input type="hidden" asp-for="Id" />
+
+      <!-- Title -->
+      <div class="form-group mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="Enter book title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+      </div>
+
+      <!-- Author -->
+      <div class="form-group mb-3">
+        <label asp-for="Author" class="form-label"></label>
+        <input asp-for="Author" class="form-control" placeholder="Enter author name" />
+        <span asp-validation-for="Author" class="text-danger"></span>
+      </div>
+
+      <!-- Copies -->
+      <div class="form-group mb-3">
+        <label asp-for="Copies" class="form-label"></label>
+        <input asp-for="Copies" class="form-control" type="number" min="1" max="10" />
+        <span asp-validation-for="Copies" class="text-danger"></span>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+      </div> 
+
+      <!-- Category -->
+      <div class="form-group mb-3">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" disabled class="form-control" asp-items="ViewBag.CategoryList">
+          <option value="">-- Select Category --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+      </div>
+
+      <!-- Available -->
+      <div class="form-group mb-3">
+        <div class="form-check">
+          <input asp-for="Available" class="form-check-input" />
+          <label asp-for="Available" class="form-check-label"></label>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-group">
+        <button type="submit" class="btn btn-success">Update</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+@section Scripts {
+  @{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+  }
+}

@@ -1,0 +1,52 @@
+@model LibraryMgntSystem.Models.Member
+
+@{
+  ViewData["Title"] = "Member Details";
+}
+
+<h2>Member Details</h2>
+
+<div class="card p-3 ">
+  <div class="card-body">
+    <h4 class="card-title">@Model.FullName</h4>
+
+    <dl class="row">
+      <dt class="col-sm-3">Email</dt>
+      <dd class="col-sm-9">@(@Model.Email ?? "No Email")</dd>
+
+      <dt class="col-sm-3">Phone Number</dt>
+      <dd class="col-sm-9">@(@Model.PhoneNumber ?? "No Phone Number")</dd>
+
+      <dt class="col-sm-3">Membership Date</dt>
+      <dd class="col-sm-9">@Model.MembershipDate.ToString("yyyy-MM-dd")</dd>
+
+      <dt class="col-sm-3">Member Type</dt>
+      <dd class="col-sm-9">@Model.MemberType.ToString()</dd>
+
+      <dt class="col-sm-3">Borrowed Books</dt>
+      <dd class="col-sm-9">
+        @if (Model.BookIssues != null && Model.BookIssues.Any())
+        {
+          <ul>
+            @foreach (var issue in Model.BookIssues)
+            {
+              <li>
+                @issue.Book?.Title
+                (Issued: @issue.IssueDate.ToString("yyyy-MM-dd"),
+                Return: @issue.ReturnDate.ToString("yyyy-MM-dd"),
+                Returned: @(issue.IsReturned ? "Yes" : "No"))
+              </li>
+            }
+          </ul>
+        }
+        else
+        {
+          <span>No borrowed books</span>
+        }
+      </dd>
+    </dl>
+  </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary mt-3">Edit</a>
+<a asp-action="Index" class="btn btn-secondary mt-3 ms-2">Back to List</a>

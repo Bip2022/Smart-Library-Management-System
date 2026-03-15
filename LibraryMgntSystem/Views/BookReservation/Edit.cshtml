@@ -1,0 +1,61 @@
+@model LibraryMgntSystem.Models.BookReservation
+
+@{
+    ViewData["Title"] = "Edit Book Reservation";
+}
+
+<h2>@ViewData["Title"]</h2>
+<hr/>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <input type="hidden" asp-for="Id" />
+            <!-- Server मा ID पठाउन यो अनिवार्य छ -->
+            <input type="hidden" asp-for="MemberId" />
+
+            <div class="form-group mb-3">
+                <label asp-for="BookId" class="form-label">Book</label>
+                <select asp-for="BookId" class="form-select" asp-items="ViewBag.Books">
+                    <option value="">-- Select Book --</option>
+                </select>
+                <span asp-validation-for="BookId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label">Member</label>
+                <!-- यहाँ asp-for हटाइएको छ ताकि disabled ले गर्दा post मा समस्या नआओस् -->
+                <select class="form-select" disabled asp-items="ViewBag.Members">
+                </select>
+                <small class="text-muted">Member cannot be changed during edit.</small>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ReserveDate" class="form-label">Reserve Date</label>
+                <input asp-for="ReserveDate" class="form-control" type="date" 
+                       value="@Model.ReserveDate.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="ReserveDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="Reserved">Reserved</option>
+                    <option value="Cancelled">Cancelled</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a asp-action="Index" class="btn btn-secondary ms-4">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

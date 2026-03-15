@@ -1,0 +1,49 @@
+@model IEnumerable<LibraryMgntSystem.Models.Category>
+
+@{
+  ViewData["Title"] = "Category List";
+}
+<partial name="_NotificationPartial" />
+
+<h2 class="mb-3">Book Categories</h2>
+
+<p>
+  <a asp-action="Create" class="btn btn-primary">Add New Category</a>
+</p>
+@if (Model != null && Model.Any())
+{
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>SN</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @{
+        int SN = 1;
+      }
+      @foreach (var item in Model)
+      {
+        <tr>
+          <td>@SN</td>
+          <td>@item.Name</td>
+          <td>@item.Description</td>
+
+          <td>
+            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+        SN++;
+      }
+    </tbody>
+  </table>
+}
+else
+{
+  <div class="alert alert-info">No categories found.Click "Add New Category" to add one!</div>
+}

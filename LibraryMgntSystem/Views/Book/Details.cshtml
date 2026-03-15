@@ -1,0 +1,37 @@
+@model LibraryMgntSystem.Models.Book
+
+@{
+  ViewData["Title"] = "Book Details";
+}
+
+
+
+<h2>Book Details</h2>
+
+<div class="card p-3">
+  <h5 class="card-title mb-3">Book Details</h5>
+
+  <dl class="row">
+    <dt class="col-sm-3">Title:</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3">Author:</dt>
+    <dd class="col-sm-9">@Model.Author</dd>
+
+    <dt class="col-sm-3">Category:</dt>
+    <dd class="col-sm-9">@Model.Category?.Name</dd>
+
+    <dt class="col-sm-3">Copies:</dt>
+    <dd class="col-sm-9">@Model.Copies</dd>
+
+    <dt class="col-sm-3">Available:</dt>
+    <dd class="col-sm-9">@((Model.Available) ? "Yes" : "No")</dd>
+
+    <dt class="col-sm-3">Description:</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+  </dl>
+</div>
+
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Edit</a>
+<a asp-action="Index" class="btn btn-secondary mt-3 ms-2">Back to List</a>

@@ -1,0 +1,71 @@
+@model IEnumerable<LibraryMgntSystem.Models.Book>
+
+@{
+  ViewData["Title"] = "Books List";
+}
+<partial name="_NotificationPartial" />
+
+<h2 class="mb-3">Library Books</h2>
+
+<div class="d-flex justify-content-between mb-3">
+  <!-- Add New Book button -->
+  <a asp-action="Create" class="btn btn-primary">Add New Book</a>
+
+  <!-- Search Form on the right -->
+  <form asp-action="Index" method="get" class="d-flex">
+    <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control me-2"
+           placeholder="Title, Author or Category" />
+    <button class="btn btn-primary" type="submit">Search</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Clear</a>
+  </form>
+</div>
+@if (Model.Any() && Model.Any())
+{
+  <!-- Books Table -->
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Copies</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Available</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      @foreach (var item in Model)
+      {
+        <tr>
+          <td>@item.Title</td>
+          <td>@item.Author</td>
+          <td>@item.Copies</td>
+          <td>@item.Description</td>
+          <td>@item.Category?.Name</td>
+          <td>
+            @if (item.Available)
+            {
+              <span class="badge bg-success">Available</span>
+            }
+            else
+            {
+              <span class="badge bg-danger">Not Available</span>
+            }
+          </td>
+          <td>
+            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+}
+else
+{
+  <div class="alert alert-info">No Books found.Click "Add New Books" to add one!</div>
+}

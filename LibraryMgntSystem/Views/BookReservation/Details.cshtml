@@ -1,0 +1,38 @@
+@model LibraryMgntSystem.Models.BookReservation
+
+@{
+  ViewData["Title"] = "Reservation Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<partial name="_NotificationPartial" />
+
+<div class="card p-3">
+  <div class="col-md-6">
+    <dl class="row">
+      <!-- Reservation ID -->
+      <dt class="col-sm-4">Reservation ID</dt>
+      <dd class="col-sm-8">@Model.Id</dd>
+
+      <!-- Book -->
+      <dt class="col-sm-4">Book</dt>
+      <dd class="col-sm-8">@Model.Book?.Title</dd>
+
+      <!-- Member -->
+      <dt class="col-sm-4">Member</dt>
+      <dd class="col-sm-8">@Model.Member?.FullName</dd>
+
+      <!-- Reserve Date -->
+      <dt class="col-sm-4">Reserve Date</dt>
+      <dd class="col-sm-8">@Model.ReserveDate.ToString("yyyy-MM-dd")</dd>
+
+      <!-- Status -->
+      <dt class="col-sm-4">Status</dt>
+      <dd class="col-sm-8">@Model.Status</dd>
+    </dl>
+  </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Edit</a>
+<a asp-action="Index" class="btn btn-secondary ms-2 mt-3">Back to List</a>

@@ -1,0 +1,40 @@
+@model LibraryMgntSystem.Models.BookIssue
+
+@{
+  ViewData["Title"] = "Book Issue Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<partial name="_NotificationPartial" />
+
+<div class="card p-3">
+  <div class="col-md-6">
+
+    <dl class="row">
+
+      <!-- Book -->
+      <dt class="col-sm-4">Book</dt>
+      <dd class="col-sm-8">@Model.Book?.Title </dd>
+
+      <!-- Member -->
+      <dt class="col-sm-4">Member</dt>
+      <dd class="col-sm-8">@Model.Member?.FullName </dd>
+
+      <!-- Issue Date -->
+      <dt class="col-sm-4">Issue Date</dt>
+      <dd class="col-sm-8">@Model.IssueDate.ToString("yyyy-MM-dd")</dd>
+
+      <!-- Return Date -->
+      <dt class="col-sm-4">Return Date</dt>
+      <dd class="col-sm-8">@Model.ReturnDate.ToString("yyyy-MM-dd")</dd>
+
+      <!-- Returned -->
+      <dt class="col-sm-4">Returned?</dt>
+      <dd class="col-sm-8">@((Model.IsReturned) ? "Yes" : "No")</dd>
+
+    </dl>
+  </div>
+</div>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Edit</a>
+<a asp-action="Index" class="btn btn-secondary ms-2 mt-3">Back to List</a>

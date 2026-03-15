@@ -1,0 +1,61 @@
+@model IEnumerable<LibraryMgntSystem.Models.Member>
+
+@{
+    ViewData["Title"] = "Members List";
+}
+
+<div class="container mt-4">
+
+    <h2>@ViewData["Title"]</h2>
+
+    <partial name="_NotificationPartial" />
+
+    <div class="d-flex justify-content-between mb-3 flex-wrap">
+        <!-- Add New Member button -->
+        <a asp-action="Create" class="btn btn-primary ">Add New Member</a>
+
+        <!-- Search Form -->
+        <form asp-action="Index" method="get" class="d-flex">
+            <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control me-2"
+                   placeholder="Phone or MemberType" />
+            <button type="submit" class="btn btn-primary me-2">Search</button>
+            <a asp-action="Index" class="btn btn-secondary">Clear</a>
+        </form>
+    </div>
+
+    @if (Model.Any())
+    {
+        <!-- Members Table -->
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>FullName</th>
+                    <th>Email</th>
+                    <th>PhoneNumber</th>
+                    <th>Member Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var member in Model)
+                {
+                    <tr>
+                        <td>@member.FullName</td>
+                        <td>@member.Email</td>
+                        <td>@member.PhoneNumber</td>
+                        <td>@member.MemberType</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@member.Id" class="btn btn-sm btn-warning me-1">Edit</a>
+                            <a asp-action="Details" asp-route-id="@member.Id" class="btn btn-sm btn-info me-1">Details</a>
+                            <a asp-action="Delete" asp-route-id="@member.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">No members found.Click "Add New Member" to add one!</div>
+    }
+</div>

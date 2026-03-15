@@ -1,0 +1,73 @@
+@{
+  ViewData["Title"] = "Dashboard";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row g-3 mt-3">
+
+  <!-- Total Books -->
+  <div class="col-md-3">
+    <div class="card text-white bg-primary">
+      <div class="card-body">
+        <h5 class="card-title">Total Books</h5>
+        <p class="card-text fs-3">@ViewBag.TotalBooks</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Available Books -->
+  <div class="col-md-3">
+    <div class="card text-white bg-success">
+      <div class="card-body">
+        <h5 class="card-title">Available Books</h5>
+        <p class="card-text fs-3">@ViewBag.AvailableBooks</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total Issued Books -->
+  <div class="col-md-3">
+    <div class="card text-white bg-warning">
+      <div class="card-body">
+        <h5 class="card-title">Total Issued Books</h5>
+        <p class="card-text fs-3">@ViewBag.TotalIssuedBooks</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total Reserved Books -->
+  <div class="col-md-3">
+    <div class="card text-white bg-info">
+      <div class="card-body">
+        <h5 class="card-title">Total Reserved Books</h5>
+        <p class="card-text fs-3">@ViewBag.TotalReservedBooks</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total Categories -->
+  <div class="col-md-3">
+    <div class="card text-white bg-secondary">
+      <div class="card-body">
+        <h5 class="card-title">Total Categories</h5>
+        <p class="card-text fs-3">@ViewBag.TotalCategories</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total Members (with breakdown) -->
+  <div class="col-md-3">
+    <div class="card text-white bg-dark">
+      <div class="card-body">
+        <h5 class="card-title">Total Members</h5>
+        <p class="card-text fs-3">@ViewBag.TotalMembers</p>
+        <hr class="bg-light" />
+        <p class="mb-1">Students: @ViewBag.TotalStudents</p>
+        <p class="mb-1">Staff: @ViewBag.TotalTeachers</p>
+        <p class="mb-0">Guests: @ViewBag.TotalGuests</p>
+      </div>
+    </div>
+  </div>
+
+</div>
