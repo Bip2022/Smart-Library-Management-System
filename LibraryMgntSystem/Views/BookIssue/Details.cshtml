@@ -1,3 +1,4 @@
+<!-- Actual-Return Date -->
 @model LibraryMgntSystem.Models.BookIssue
 
 @{
@@ -28,10 +29,27 @@
       <!-- Return Date -->
       <dt class="col-sm-4">Return Date</dt>
       <dd class="col-sm-8">@Model.ReturnDate.ToString("yyyy-MM-dd")</dd>
-
       <!-- Returned -->
-      <dt class="col-sm-4">Returned?</dt>
-      <dd class="col-sm-8">@((Model.IsReturned) ? "Yes" : "No")</dd>
+      <dt class="col-sm-4">Returned</dt>
+      <dd class="col-sm-8">
+        @(Model.IsReturned ? "Yes" : "No")
+      </dd>
+
+      <!-- Actual Return Date -->
+      <dt class="col-sm-4">Actual Return Date</dt>
+      <dd class="col-sm-8">
+        @if (Model.IsReturned)
+        {
+          @Model.ActualReturnDate?.ToString("yyyy-MM-dd")
+        }
+        else
+        {
+          <span class="text-danger">Not Return Yet</span>
+        }
+      </dd>
+
+
+
 
     </dl>
   </div>

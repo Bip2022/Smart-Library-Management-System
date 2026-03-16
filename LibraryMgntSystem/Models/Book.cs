@@ -31,7 +31,7 @@ namespace LibraryMgntSystem.Models
 
 
     // One-to-many relationship
-    public ICollection<BookIssue>? BookIssues { get; set; }
+    public ICollection<BookIssue> BookIssues { get; set; } = new List<BookIssue>();
     public ICollection<BookReservation> BookReservations { get; set; } = new List<BookReservation>();
   }
 }

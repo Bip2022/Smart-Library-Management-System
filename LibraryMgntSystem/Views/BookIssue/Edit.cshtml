@@ -13,7 +13,7 @@
   @Html.AntiForgeryToken()
   <input type="hidden" asp-for="Id" />
   <input type="hidden" asp-for="BookId" />
-      <input type="hidden" asp-for="MemberId" />
+  <input type="hidden" asp-for="MemberId" />
 
   <!-- Book -->
   <div class="mb-3">
@@ -53,6 +53,13 @@
     <label asp-for="IsReturned" class="form-check-label">Returned</label>
   </div>
 
+  <!--Actual Return Date -->
+  <div class="mb-3">
+    <label asp-for="ActualReturnDate" class="form-label">Actual-Return Date</label>
+    <input asp-for="ActualReturnDate" class="form-control" type="date" />
+    <span asp-validation-for="ActualReturnDate" class="text-danger"></span>
+  </div>
+
   <!-- Buttons -->
   <div class="mb-3">
     <button type="submit" class="btn btn-primary">Save Changes</button>
@@ -65,3 +72,28 @@
     await Html.RenderPartialAsync("_ValidationScriptsPartial");
   }
 }
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const checkbox = document.getElementById("IsReturned");
+    const dateInput = document.getElementById("ActualReturnDate");
+
+    function toggleDate() {
+      if (checkbox.checked) {
+        dateInput.disabled = false;
+
+        if (!dateInput.value) {
+          let today = new Date().toISOString().split("T")[0];
+          dateInput.value = today;
+        }
+      } else {
+        dateInput.disabled = true;
+        dateInput.value = "";
+      }
+    }
+
+    toggleDate(); // page load मा run
+    checkbox.addEventListener("change", toggleDate);
+
+  });
+</script>

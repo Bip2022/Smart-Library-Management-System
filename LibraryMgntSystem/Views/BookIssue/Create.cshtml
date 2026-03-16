@@ -5,45 +5,47 @@
 }
 
 <h2>@ViewData["Title"]</h2>
-<hr/>
+<hr />
 
 <partial name="_NotificationPartial" />
 
 
-  <form asp-action="Create" method="post">
-    @Html.AntiForgeryToken()
+<form asp-action="Create" method="post">
+  @Html.AntiForgeryToken()
 
-    <div class="mb-3">
-      <label asp-for="BookId" class="form-label">Book</label>
-      <select asp-for="BookId" class="form-control" asp-items="ViewBag.BookId">
-        <option value="">-- Select Book --</option>
-      </select>
-      <span asp-validation-for="BookId" class="text-danger"></span>
-    </div>
+  <div class="mb-3">
+    <label asp-for="BookId" class="form-label">Book</label>
+    <select asp-for="BookId" class="form-control" asp-items="ViewBag.BookId">
+      <option value="">-- Select Book --</option>
+    </select>
+    <span asp-validation-for="BookId" class="text-danger"></span>
+  </div>
 
-    <div class="mb-3">
-      <label asp-for="MemberId" class="form-label">Member</label>
-      <select asp-for="MemberId" class="form-control" asp-items="ViewBag.MemberId">
-        <option value="">-- Select Member --</option>
-      </select>
-      <span asp-validation-for="MemberId" class="text-danger"></span>
-    </div>
+  <div class="mb-3">
+    <label asp-for="MemberId" class="form-label">Member</label>
+    <select asp-for="MemberId" class="form-control" asp-items="ViewBag.MemberId">
+      <option value="">-- Select Member --</option>
+    </select>
+    <span asp-validation-for="MemberId" class="text-danger"></span>
+  </div>
 
-    <div class="mb-3">
-      <label asp-for="IssueDate" class="form-label">Issue Date</label>
-      <input asp-for="IssueDate" class="form-control" type="date" />
-      <span asp-validation-for="IssueDate" class="text-danger"></span>
-    </div>
+  <div class="mb-3">
+    <label asp-for="IssueDate" class="form-label">Issue Date</label>
+    <input asp-for="IssueDate" class="form-control" type="date" />
+    <span asp-validation-for="IssueDate" class="text-danger"></span>
+  </div>
 
-    <div class="mb-3">
-      <label asp-for="ReturnDate" class="form-label">Return Date</label>
-      <input asp-for="ReturnDate" class="form-control" type="date" />
-      <span asp-validation-for="ReturnDate" class="text-danger"></span>
-    </div>
+  <div class="mb-3">
+    <label asp-for="ReturnDate" class="form-label">Return Date</label>
+    <input asp-for="ReturnDate" class="form-control" type="date" />
+    <span asp-validation-for="ReturnDate" class="text-danger"></span>
+  </div>
 
-    <button type="submit" class="btn btn-primary">Issue Book</button>
-    <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
-  </form>
+
+
+  <button type="submit" class="btn btn-primary">Issue Book</button>
+  <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>
 
 
 @section Scripts {

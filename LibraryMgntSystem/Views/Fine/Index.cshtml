@@ -1,21 +1,14 @@
 @model IEnumerable<LibraryMgntSystem.Models.Fine>
 
-@{
-  ViewData["Title"] = "Fines List";
-}
-
-<h2>@ViewData["Title"]</h2>
-<a asp-action="Create" class="btn btn-success">Add New Fine</a>
-
-<table class="table table-bordered table-striped">
+<table class="table">
   <thead>
     <tr>
       <th>Member</th>
       <th>Book</th>
-      <th>Book Issue Id</th>
-      <th>Amount</th>
+      <th>Issue Date</th>
+      <th>Return Date</th>
+      <th>Fine Amount</th>
       <th>Paid</th>
-      <th>Actions</th>
     </tr>
   </thead>
   <tbody>
@@ -23,14 +16,11 @@
     {
       <tr>
         <td>@fine.Member.FullName</td>
-        <td>@fine.BookIssue?.Book?.Title</td>
-        <td>@fine.BookIssueId</td>
-        <td>@fine.Amount.ToString("0.00")</td>
+        <td>@fine.BookIssue.Book?.Title ?? "अज्ञात पुस्तक"</td>
+        <td>@fine.BookIssue.IssueDate.ToString("yyyy-MM-dd")</td>
+        <td>@fine.BookIssue.ReturnDate.ToString("yyyy-MM-dd")</td>
+        <td>@fine.Amount</td> <!-- Calculated automatically -->
         <td>@(fine.Paid ? "Yes" : "No")</td>
-        <td>
-          <a asp-action="Edit" asp-route-id="@fine.Id" class="btn btn-sm btn-primary">Edit</a>
-          <a asp-action="Delete" asp-route-id="@fine.Id" class="btn btn-sm btn-danger">Delete</a>
-        </td>
       </tr>
     }
   </tbody>

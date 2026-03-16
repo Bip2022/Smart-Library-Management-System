@@ -30,6 +30,8 @@ namespace LibraryMgntSystem.Models
 
         public bool IsReturned { get; set; } = false;
 
+        public DateTime? ActualReturnDate { get; set; } // Actual return date, null if not returned
+
         // Add this navigation property for Fine
         public ICollection<Fine> Fines { get; set; } = new List<Fine>();
     }

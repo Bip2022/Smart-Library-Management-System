@@ -28,15 +28,35 @@
     <dt class="col-sm-4">Return Date</dt>
     <dd class="col-sm-8">@Model.ReturnDate.ToString("yyyy-MM-dd")</dd>
 
-    <dt class="col-sm-4">Returned?</dt>
+    <dt class="col-sm-4">Returned</dt>
     <dd class="col-sm-8">@((Model.IsReturned) ? "Yes" : "No")</dd>
+
+
+    <dt class="col-sm-4">Actual Return Date</dt>
+    <dd class="col-sm-8">
+      @if (Model.IsReturned)
+      {
+        @Model.ActualReturnDate?.ToString("yyyy-MM-dd")
+      }
+      else
+      {
+        <span class="text-danger">Not Returned</span>
+      }
+    </dd>
   </dl>
 </div>
 
 <form asp-action="Delete" method="post">
   @Html.AntiForgeryToken()
   <input type="hidden" asp-for="Id" />
+  @if (Model.IsReturned)
+  {
+    <button type="submit" class="btn btn-danger">Delete</button>
+  }
+  else
+  {
+    <button class="btn btn-danger" disabled>Delete</button>
+  }
 
-  <button type="submit" class="btn btn-danger">Delete</button>
   <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
 </form>

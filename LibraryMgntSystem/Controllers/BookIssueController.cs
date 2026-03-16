@@ -51,8 +51,8 @@ namespace LibraryMgntSystem.Controllers
         // CREATE GET
         public IActionResult Create()
         {
-            ViewBag.BookId = new SelectList(_context.Books, "Id", "Title");
-            ViewBag.MemberId = new SelectList(_context.Members, "Id", "FullName");
+            ViewBag.Books = new SelectList(_context.Books, "Id", "Title");
+            ViewBag.Members = new SelectList(_context.Members, "Id", "FullName");
             return View();
         }
 
@@ -85,8 +85,8 @@ namespace LibraryMgntSystem.Controllers
             }
 
             // Re-populate dropdowns if validation fails
-            ViewBag.BookId = new SelectList(_context.Books, "Id", "Title", issue.BookId);
-            ViewBag.MemberId = new SelectList(_context.Members, "Id", "FullName", issue.MemberId);
+            ViewBag.Books = new SelectList(_context.Books, "Id", "Title", issue.BookId);
+            ViewBag.Members = new SelectList(_context.Members, "Id", "FullName", issue.MemberId);
 
             return View(issue);
         }
@@ -114,38 +114,40 @@ namespace LibraryMgntSystem.Controllers
             var issue = await _context.BookIssues.FindAsync(id);
             if (issue == null) return NotFound();
 
-            ViewBag.BookId = new SelectList(_context.Books, "Id", "Title", issue.BookId);
-            ViewBag.MemberId = new SelectList(_context.Members, "Id", "FullName", issue.MemberId);
+            ViewBag.Books = new SelectList(_context.Books, "Id", "Title", issue.BookId);
+            ViewBag.Members = new SelectList(_context.Members, "Id", "FullName", issue.MemberId);
 
             return View(issue);
         }
 
         // EDIT POST
-
-
-
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, BookIssue issue)
         {
             if (id != issue.Id) return NotFound();
 
-            if (!ModelState.IsValid)
-            {
-                ViewBag.BookId = new SelectList(_context.Books, "Id", "Title", issue.BookId);
-                ViewBag.MemberId = new SelectList(_context.Members, "Id", "FullName", issue.MemberId);
-                return View(issue);
-            }
-
             // Fetch the existing record
             var existingIssue = await _context.BookIssues.FirstOrDefaultAsync(b => b.Id == id);
             if (existingIssue == null) return NotFound();
 
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Books = new SelectList(_context.Books, "Id", "Title", issue.BookId);
+                ViewBag.Members = new SelectList(_context.Members, "Id", "FullName", issue.MemberId);
+                return View(issue);
+            }
+            // नयाँ values calculate गर्ने
+            DateTime? newActualReturnDate = issue.IsReturned
+                ? issue.ActualReturnDate ?? DateTime.Now
+                : null;
+
+            bool newIsReturned = issue.IsReturned;
+
             // Check if any editable fields changed
-            bool isChanged = existingIssue.IssueDate != issue.IssueDate
-                             || existingIssue.ReturnDate != issue.ReturnDate
-                             || existingIssue.IsReturned != issue.IsReturned;
+            bool isChanged = existingIssue.ActualReturnDate != issue.ActualReturnDate
+                           || existingIssue.IsReturned != issue.ActualReturnDate.HasValue;
 
             if (!isChanged)
             {
@@ -154,9 +156,9 @@ namespace LibraryMgntSystem.Controllers
             }
 
             // Update only the editable fields
-            existingIssue.IssueDate = issue.IssueDate;
-            existingIssue.ReturnDate = issue.ReturnDate;
-            existingIssue.IsReturned = issue.IsReturned;
+
+            existingIssue.ActualReturnDate = issue.ActualReturnDate;
+            existingIssue.IsReturned = issue.ActualReturnDate.HasValue;
 
             try
             {
@@ -204,13 +206,19 @@ namespace LibraryMgntSystem.Controllers
         {
             var issue = await _context.BookIssues.FindAsync(id);
 
-            if (issue != null)
+            if (issue == null)
+                return NotFound();
+
+            if (!issue.IsReturned)
             {
-                _context.BookIssues.Remove(issue);
-                await _context.SaveChangesAsync();
+                TempData["ErrorMessage"] = "Cannot delete a book issue that is not returned.";
+                return RedirectToAction(nameof(Index));
             }
 
-            TempData["SuccessMessage"] = "Book issue deleted successfully!";
+            _context.BookIssues.Remove(issue);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Book issue deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
     }

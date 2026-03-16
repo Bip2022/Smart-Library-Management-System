@@ -10,7 +10,7 @@ namespace LibraryMgntSystem.Models
 
         [ForeignKey("Book")]
         public int BookId { get; set; }
-        public Book? Book { get; set; }
+        public Book Book { get; set; } = null!;
 
         [ForeignKey("Member")]
         public int MemberId { get; set; }

@@ -14,7 +14,7 @@
 
     <!-- Search Form on the Right -->
     <form method="get" class="d-flex">
-        <input type="text" name="searchString" class="form-control me-2"        placeholder="Search book or member."
+        <input type="text" name="searchString" class="form-control me-2" placeholder="Search book or member."
                value="@ViewBag.SearchString" />
 
         <input type="date" name="issueDate" class="form-control me-2"
@@ -37,6 +37,7 @@
                 <th>Issue Date</th>
                 <th>Return Date</th>
                 <th>Returned?</th>
+                <th>Actual-Returned Date</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -49,6 +50,7 @@
                     <td>@issue.IssueDate.ToString("yyyy-MM-dd")</td>
                     <td>@issue.ReturnDate.ToString("yyyy-MM-dd")</td>
                     <td>@(issue.IsReturned ? "Yes" : "No")</td>
+                    <td>@(issue.ActualReturnDate.HasValue? issue.ActualReturnDate.Value.ToString("yyyy-MM-dd") : "-")</td>
                     <td>
                         <a asp-action="Edit" asp-route-id="@issue.Id" class="btn btn-sm btn-warning">Edit</a>
                         <a asp-action="Details" asp-route-id="@issue.Id" class="btn btn-sm btn-info">Details</a>
