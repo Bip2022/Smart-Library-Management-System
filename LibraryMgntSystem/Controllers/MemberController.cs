@@ -174,8 +174,27 @@ namespace LibraryMgntSystem.Controllers
             var member = await _context.Members.FindAsync(id);
             if (member == null) return NotFound();
 
+            // 🔴 Check BookIssues
+            var hasIssues = _context.BookIssues.Any(bi => bi.MemberId == id);
+
+            if (hasIssues)
+            {
+                TempData["ErrorMessage"] = "Cannot delete member. This member has issue history!";
+                return RedirectToAction(nameof(Index));
+            }
+
+            // 🔴 Check BookReservations
+            var hasReservations = _context.BookReservations.Any(br => br.MemberId == id);
+
+            if (hasReservations)
+            {
+                TempData["ErrorMessage"] = "Cannot delete member. This member has reservations!";
+                return RedirectToAction(nameof(Index));
+            }
+
             _context.Members.Remove(member);
             await _context.SaveChangesAsync();
+
             TempData["SuccessMessage"] = "Member deleted successfully!";
             return RedirectToAction(nameof(Index));
         }

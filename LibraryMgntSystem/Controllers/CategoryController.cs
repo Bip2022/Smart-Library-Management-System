@@ -127,10 +127,19 @@ namespace LibraryMgntSystem.Controllers
       var category = await _context.Categories.FindAsync(id);
       if (category == null) return NotFound();
 
+      // 🔴 Check if any books exist in this category
+      var hasBooks = _context.Books.Any(b => b.CategoryId == id);
+
+      if (hasBooks)
+      {
+        TempData["ErrorMessage"] = "Cannot delete category. Please delete related books first!";
+        return RedirectToAction(nameof(Index));
+      }
+
       _context.Categories.Remove(category);
       await _context.SaveChangesAsync();
-      TempData["SuccessMessage"] = "Category deleted successfully!";
 
+      TempData["SuccessMessage"] = "Category deleted successfully!";
       return RedirectToAction(nameof(Index));
     }
   }

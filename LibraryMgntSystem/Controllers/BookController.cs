@@ -179,8 +179,27 @@ namespace LibraryMgntSystem.Controllers
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
+
       var book = await _context.Books.FindAsync(id);
       if (book == null) return NotFound();
+
+      // 🔴 Check BookIssues
+      var hasIssues = _context.BookIssues.Any(bi => bi.BookId == id);
+
+      if (hasIssues)
+      {
+        TempData["ErrorMessage"] = "Cannot delete book. This book has issue history!";
+        return RedirectToAction(nameof(Index));
+      }
+
+      // 🔴 Check Reservations पनि
+      var hasReservations = _context.BookReservations.Any(br => br.BookId == id);
+
+      if (hasReservations)
+      {
+        TempData["ErrorMessage"] = "Cannot delete book. This book has reservations!";
+        return RedirectToAction(nameof(Index));
+      }
 
       _context.Books.Remove(book);
       await _context.SaveChangesAsync();

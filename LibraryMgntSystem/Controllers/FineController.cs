@@ -16,19 +16,14 @@ namespace LibraryMgntSystem.Controllers
         }
 
         // GET: Fine
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var fines = await _context.Fines
+            // Fetch all fines with related Member and Book through BookIssue
+            var fines = _context.Fines
                 .Include(f => f.Member)
                 .Include(f => f.BookIssue)
                     .ThenInclude(bi => bi.Book)
-                .ToListAsync();
-
-            // Automatically calculate fine based on overdue days
-            foreach (var fine in fines)
-            {
-                fine.Amount = fine.CalculatedFine;
-            }
+                .ToList();
 
             return View(fines);
         }
@@ -36,60 +31,107 @@ namespace LibraryMgntSystem.Controllers
         // GET: Fine/Create
         public IActionResult Create()
         {
+            // Members dropdown
             ViewBag.Members = new SelectList(_context.Members, "Id", "FullName");
-            ViewBag.BookIssues = new SelectList(_context.BookIssues.Include(bi => bi.Book), "Id", "Book.Title");
+
+            // BookIssues with Book and Member
+            var bookIssues = _context.BookIssues
+                .Include(bi => bi.Book)
+                .Include(bi => bi.Member)
+                .ToList();
+
+            // Prepare data for table display
+            var issuesForView = bookIssues.Select(bi => new
+            {
+                bi.Id,
+                BookTitle = bi.Book?.Title ?? "Unknown Book",
+                MemberName = bi.Member?.FullName ?? "Unknown Member",
+                IssueDate = bi.IssueDate.ToString("yyyy-MM-dd"),
+                ReturnDate = bi.ReturnDate.ToString("yyyy-MM-dd"),
+                ActualReturnDate = bi.ActualReturnDate?.ToString("yyyy-MM-dd") ?? "-",
+                FineAmount = bi.ActualReturnDate.HasValue
+                    ? Math.Max((bi.ActualReturnDate.Value - bi.ReturnDate).Days * 5, 0)
+                    : Math.Max((DateTime.Today - bi.ReturnDate).Days * 5, 0)
+            }).ToList();
+
+            ViewBag.BookIssues = issuesForView;
+
             return View();
         }
 
         // POST: Fine/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Fine fine)
+        public IActionResult Create(int MemberId, int BookIssueId, bool Paid)
         {
-            if (ModelState.IsValid)
+            if (MemberId == 0 || BookIssueId == 0)
             {
-                // Automatically calculate fine based on selected BookIssue
-                var issue = await _context.BookIssues
-                    .Include(bi => bi.Book)
-                    .FirstOrDefaultAsync(bi => bi.Id == fine.BookIssueId);
+                TempData["ErrorMessage"] = "Please select a Member and a Book Issue.";
+                return RedirectToAction(nameof(Create));
+            }
+            // Check if a Fine already exists for this BookIssue
+            bool fineExists = _context.Fines.Any(f => f.BookIssueId == BookIssueId);
 
-                if (issue != null)
-                {
-                    fine.Amount = (DateTime.Now - issue.ReturnDate).Days > 0 
-                        ? (DateTime.Now - issue.ReturnDate).Days * 5 
-                        : 0;
-                }
-
-                _context.Fines.Add(fine);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+            if (fineExists)
+            {
+                TempData["ErrorMessage"] = "A fine for this Book Issue has already been created!";
+                return RedirectToAction(nameof(Create));
             }
 
-            ViewBag.Members = new SelectList(_context.Members, "Id", "FullName", fine.MemberId);
-            ViewBag.BookIssues = new SelectList(_context.BookIssues.Include(bi => bi.Book), "Id", "Book.Title", fine.BookIssueId);
-            return View(fine);
-        }
+            // Fetch BookIssue
+            var bookIssue = _context.BookIssues
+                .Include(bi => bi.Book)
+                .FirstOrDefault(bi => bi.Id == BookIssueId);
 
-        // POST: Fine/MarkPaid/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> MarkPaid(int id)
-        {
-            var fine = await _context.Fines.FindAsync(id);
-            if (fine == null) return NotFound();
+            if (bookIssue == null)
+            {
+                TempData["ErrorMessage"] = "Selected Book Issue not found.";
+                return RedirectToAction(nameof(Create));
+            }
 
-            fine.Paid = true;
-            _context.Update(fine);
-            await _context.SaveChangesAsync();
+            // Calculate fine
+            DateTime effectiveReturn = bookIssue.ActualReturnDate ?? DateTime.Today;
+            int overdueDays = (effectiveReturn - bookIssue.ReturnDate).Days;
+            decimal fineAmount = overdueDays > 0 ? overdueDays * 5 : 0;
 
+            // Create Fine record
+            var fine = new LibraryMgntSystem.Models.Fine
+            {
+                MemberId = MemberId,
+                BookIssueId = BookIssueId,
+                Amount = fineAmount,
+                Paid = Paid
+            };
+
+            _context.Fines.Add(fine);
+            _context.SaveChanges();
+
+            TempData["SuccessMessage"] = "Fine created successfully!";
             return RedirectToAction(nameof(Index));
         }
 
-        // Optional: Utility to calculate fine
-        private decimal CalculateFine(DateTime actualReturnDate, DateTime dueDate, decimal finePerDay = 5)
+        // GET: Fine/Details/5
+        public IActionResult Details(int? id)
         {
-            int overdueDays = (actualReturnDate - dueDate).Days;
-            return overdueDays > 0 ? overdueDays * finePerDay : 0;
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            // Fetch Fine with related Member and BookIssue
+            var fine = _context.Fines
+                .Include(f => f.Member)
+                .Include(f => f.BookIssue)
+                    .ThenInclude(bi => bi.Book)
+                .FirstOrDefault(f => f.Id == id);
+
+            if (fine == null)
+            {
+                return NotFound();
+            }
+
+            return View(fine);
         }
+
     }
 }

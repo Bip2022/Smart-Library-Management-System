@@ -1,27 +1,51 @@
 @model IEnumerable<LibraryMgntSystem.Models.Fine>
+@{
+  ViewData["Title"] = "Fine List";
+}
 
-<table class="table">
-  <thead>
-    <tr>
-      <th>Member</th>
-      <th>Book</th>
-      <th>Issue Date</th>
-      <th>Return Date</th>
-      <th>Fine Amount</th>
-      <th>Paid</th>
-    </tr>
-  </thead>
-  <tbody>
-    @foreach (var fine in Model)
-    {
+<partial name="_NotificationPartial" />
+
+<h2 class="mb-3"> @ViewData["Title"]</h2>
+
+<p>
+  <a asp-action="Create" class="btn btn-primary">Add New Fine</a>
+</p>
+@if (Model != null && Model.Any())
+{
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
       <tr>
-        <td>@fine.Member.FullName</td>
-        <td>@fine.BookIssue.Book?.Title ?? "अज्ञात पुस्तक"</td>
-        <td>@fine.BookIssue.IssueDate.ToString("yyyy-MM-dd")</td>
-        <td>@fine.BookIssue.ReturnDate.ToString("yyyy-MM-dd")</td>
-        <td>@fine.Amount</td> <!-- Calculated automatically -->
-        <td>@(fine.Paid ? "Yes" : "No")</td>
+        <th>Book</th>
+        <th>Member</th>
+        <th>Issue Date</th>
+        <th>Return Date</th>
+        <th>Actual-Return Date</th>
+        <th>Fine Amount</th>
+        <th>Paid</th>
+        <th>Actions</th>
       </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      @foreach (var fine in Model)
+      {
+        <tr>
+          <td>@fine.BookIssue.Book?.Title</td>
+          <td>@fine.Member.FullName</td>
+          <td>@fine.BookIssue.IssueDate.ToString("yyyy-MM-dd")</td>
+          <td>@fine.BookIssue.ReturnDate.ToString("yyyy-MM-dd")</td>
+          <td>@(fine.BookIssue.ActualReturnDate?.ToString("yyyy-MM-dd") ?? "Not Returned")</td>
+          <td>@fine.CalculatedFine.ToString("0.##")</td> <!-- CalculatedFine here -->
+          <td>@(fine.Paid ? "Yes" : "No")</td>
+          <td>
+            <a asp-action="Details" asp-route-id="@fine.Id" class="btn btn-info btn-sm">Details</a>
+            <a asp-action="Delete" asp-route-id="@fine.Id" class="btn btn-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+else
+{
+  <div class="alert alert-info">No Fine found.Click "Add New Fine" to add one!</div>
+}

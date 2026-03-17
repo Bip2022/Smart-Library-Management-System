@@ -15,7 +15,7 @@
 
   <div class="mb-3">
     <label asp-for="BookId" class="form-label">Book</label>
-    <select asp-for="BookId" class="form-control" asp-items="ViewBag.BookId">
+    <select asp-for="BookId" class="form-control" asp-items="ViewBag.Books">
       <option value="">-- Select Book --</option>
     </select>
     <span asp-validation-for="BookId" class="text-danger"></span>
@@ -23,7 +23,7 @@
 
   <div class="mb-3">
     <label asp-for="MemberId" class="form-label">Member</label>
-    <select asp-for="MemberId" class="form-control" asp-items="ViewBag.MemberId">
+    <select asp-for="MemberId" class="form-control" asp-items="ViewBag.Members">
       <option value="">-- Select Member --</option>
     </select>
     <span asp-validation-for="MemberId" class="text-danger"></span>

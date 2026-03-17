@@ -15,10 +15,11 @@
   <input type="hidden" asp-for="BookId" />
   <input type="hidden" asp-for="MemberId" />
 
+
   <!-- Book -->
   <div class="mb-3">
     <label asp-for="BookId" class="form-label">Book</label>
-    <select asp-for="BookId" class="form-control" asp-items="ViewBag.BookId" disabled>
+    <select asp-for="BookId" class="form-control" asp-items="ViewBag.Books" disabled>
       <option value="">-- Select Book --</option>
     </select>
     <span asp-validation-for="BookId" class="text-danger"></span>
@@ -27,7 +28,7 @@
   <!-- Member -->
   <div class="mb-3">
     <label asp-for="MemberId" class="form-label">Member</label>
-    <select asp-for="MemberId" class="form-control" asp-items="ViewBag.MemberId" disabled>
+    <select asp-for="MemberId" class="form-control" asp-items="ViewBag.Members" disabled>
       <option value="">-- Select Member --</option>
     </select>
     <span asp-validation-for="MemberId" class="text-danger"></span>
@@ -36,14 +37,14 @@
   <!-- Issue Date -->
   <div class="mb-3">
     <label asp-for="IssueDate" class="form-label">Issue Date</label>
-    <input asp-for="IssueDate" class="form-control" type="date" />
+    <input asp-for="IssueDate" disabled class="form-control" type="date" />
     <span asp-validation-for="IssueDate" class="text-danger"></span>
   </div>
 
   <!-- Return Date -->
   <div class="mb-3">
     <label asp-for="ReturnDate" class="form-label">Return Date</label>
-    <input asp-for="ReturnDate" class="form-control" type="date" />
+    <input asp-for="ReturnDate" disabled class="form-control" type="date" />
     <span asp-validation-for="ReturnDate" class="text-danger"></span>
   </div>
 

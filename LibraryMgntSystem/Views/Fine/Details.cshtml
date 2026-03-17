@@ -1,0 +1,48 @@
+@model LibraryMgntSystem.Models.Fine
+
+@{
+  ViewData["Title"] = "Fine Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="card p-3">
+  <h5 class="card-title mb-3"> Fine Information</h5>
+
+  <dl class="row">
+    <dt class="col-sm-3">Book</dt>
+    <dd class="col-sm-9">@Model.BookIssue?.Book?.Title</dd>
+
+    <dt class="col-sm-3">Member</dt>
+    <dd class="col-sm-9">@Model.Member?.FullName</dd>
+
+    <dt class="col-sm-3">Issue Date</dt>
+    <dd class="col-sm-9">@Model.BookIssue?.IssueDate.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Return Date</dt>
+    <dd class="col-sm-9">@Model.BookIssue?.ReturnDate.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Actual Return Date</dt>
+    <dd class="col-sm-9">@Model.BookIssue?.ActualReturnDate?.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Fine Amount</dt>
+    <dd class="col-sm-9">@Model.Amount</dd>
+
+    <dt class="col-sm-3">Paid</dt>
+    <dd class="col-sm-9">
+      @if (Model.Paid)
+      {
+        <span class="text-success">Yes</span>
+      }
+      else
+      {
+        <span class="text-danger">Not Yet</span>
+      }
+    </dd>
+
+  </div>
+
+
+  <a asp-action="Index" class="btn btn-secondary mt-3 ">Back to List</a>
+  <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary mt-3  ms-2 ">Edit</a>
+  <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger mt-3 ms-2">Delete</a>
