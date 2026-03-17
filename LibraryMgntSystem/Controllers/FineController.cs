@@ -133,5 +133,91 @@ namespace LibraryMgntSystem.Controllers
             return View(fine);
         }
 
+        // GET: Fine/Edit/5
+        public IActionResult Edit(int? id)
+        {
+            if (id == null)
+                return NotFound();
+
+            var fine = _context.Fines
+                .Include(f => f.Member)
+                .Include(f => f.BookIssue)
+                    .ThenInclude(bi => bi.Book)
+                .FirstOrDefault(f => f.Id == id);
+
+            if (fine == null)
+                return NotFound();
+
+            // Members dropdown for possible reassignment
+            ViewBag.Members = new SelectList(_context.Members, "Id", "FullName", fine.MemberId);
+
+            return View(fine);
+        }
+
+        // POST: Fine/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(int id, bool? Paid)
+        {
+            // Fetch existing fine
+            var fine = _context.Fines.Find(id);
+            if (fine == null)
+            {
+                TempData["ErrorMessage"] = "Fine not found!";
+                return RedirectToAction(nameof(Index));
+            }
+
+            // Update only if checkbox is checked (Paid=true)
+            if (Paid.HasValue && Paid.Value)
+            {
+                fine.Paid = true;
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "Fine marked as Paid successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "No changes made. Mark the checkbox to update.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // GET: Fine/Delete/5
+        public IActionResult Delete(int? id)
+        {
+            if (id == null)
+                return NotFound();
+
+            var fine = _context.Fines
+                .Include(f => f.Member)
+                .Include(f => f.BookIssue)
+                    .ThenInclude(bi => bi.Book)
+                .FirstOrDefault(f => f.Id == id);
+
+            if (fine == null)
+                return NotFound();
+
+            return View(fine);
+        }
+
+        // POST: Fine/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var fine = _context.Fines.Find(id);
+            if (fine == null)
+            {
+                TempData["ErrorMessage"] = "Fine not found!";
+                return RedirectToAction(nameof(Index));
+            }
+
+            _context.Fines.Remove(fine);
+            _context.SaveChanges();
+
+            TempData["SuccessMessage"] = "Fine deleted successfully!";
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

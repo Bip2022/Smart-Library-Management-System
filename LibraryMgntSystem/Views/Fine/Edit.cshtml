@@ -1,0 +1,72 @@
+@model LibraryMgntSystem.Models.Fine
+
+@{
+  ViewData["Title"] = "Update Fine Payment";
+}
+
+<partial name="_NotificationPartial" />
+<h2>Update Fine Payment</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+  <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<form asp-action="Edit" method="post">
+  <input type="hidden" asp-for="Id" />
+
+  <div class="card p-3">
+    <h5 class="card-title">Fine Info</h5>
+
+    <dl class="row">
+      <dt class="col-sm-3">Book</dt>
+      <dd class="col-sm-9">@Model.BookIssue?.Book?.Title</dd>
+
+      <dt class="col-sm-3">Member</dt>
+      <dd class="col-sm-9">@Model.Member?.FullName</dd>
+
+      <dt class="col-sm-3">Issue Date</dt>
+      <dd class="col-sm-9">@Model.BookIssue?.IssueDate.ToString("yyyy-MM-dd")</dd>
+
+      <dt class="col-sm-3">Return Date</dt>
+      <dd class="col-sm-9">@Model.BookIssue?.ReturnDate.ToString("yyyy-MM-dd")</dd>
+
+      <dt class="col-sm-3">Actual Return Date</dt>
+      <dd class="col-sm-9">@Model.BookIssue?.ActualReturnDate?.ToString("yyyy-MM-dd") </dd>
+
+      <dt class="col-sm-3">Fine Amount</dt>
+      <dd class="col-sm-9">@Model.Amount</dd>
+    </dl>
+
+    <!-- Paid checkbox -->
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" asp-for="Paid" id="PaidCheckbox" />
+      <label class="form-check-label" for="Paid">Paid</label>
+    </div>
+
+  </div>
+
+  <button type="submit" id="UpdateButton" class="btn btn-success mt-3 ">Update Payment</button>
+  <a asp-action="Index" class="btn btn-secondary mt-3 ms-2">Back to List</a>
+</form>
+@section Scripts {
+  @{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+  }
+}
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const checkbox = document.getElementById("PaidCheckbox");
+    const button = document.getElementById("UpdateButton");
+
+    // Initialize button state
+    button.disabled = !checkbox.checked;
+
+    // Toggle button enabled/disabled on checkbox change
+    checkbox.addEventListener("change", function () {
+      button.disabled = !this.checked;
+    });
+  });
+</script>

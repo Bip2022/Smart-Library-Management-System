@@ -201,6 +201,16 @@ namespace LibraryMgntSystem.Controllers
         return RedirectToAction(nameof(Index));
       }
 
+      // 🔴 Check Fines
+      var hasFines = _context.Fines.Any(br => br.BookIssueId == id);
+
+
+      if (hasFines)
+      {
+        TempData["ErrorMessage"] = "Cannot delete book. Fines are associated with this book!";
+        return RedirectToAction(nameof(Index));
+      }
+
       _context.Books.Remove(book);
       await _context.SaveChangesAsync();
       TempData["SuccessMessage"] = "Book deleted successfully!";
